@@ -5,6 +5,9 @@
 <title>Pen of Love · Fichas</title>
 <style>
 :root{color-scheme:dark;--bg:#111416;--panel:#1a1e21;--line:#343a3e;--muted:#aeb6bb;--ink:#edf0ee;--accent:#d5bd7c;--hp:#e58282;--san:#8db6f2;--pe:#c6a3ef}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252a2b 0,#111416 450px);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.45}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}a{color:var(--accent)}.shell{max-width:720px;margin:auto;padding:20px 16px 32px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.brand{font-weight:900;letter-spacing:.17em;font-size:15px}.edition{font-size:10px;letter-spacing:.17em;color:var(--accent);text-transform:uppercase}.id{padding:22px 0 18px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-weight:700}.id h1{font-size:clamp(27px,7vw,40px);margin:4px 0 9px;line-height:1.1;letter-spacing:-.045em}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:12px;color:var(--muted)}.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.panel-head h2,h2{font-size:16px;margin:0}.save{font-size:11px;color:var(--muted);text-align:right}.stat{margin:12px 0}.stat:last-child{margin-bottom:0}.stat-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}.stat-title{font-size:13px;font-weight:700}.stat-value{font-weight:800;font-variant-numeric:tabular-nums;font-size:22px;color:var(--c)}.stat-value small{font-size:13px;color:var(--muted);font-weight:500}.meter{height:7px;background:#343a3d;border-radius:20px;overflow:hidden;margin-bottom:9px}.meter span{display:block;height:100%;background:var(--c);border-radius:20px;transition:width .18s}.controls{display:grid;grid-template-columns:1fr minmax(58px,80px) 1fr;gap:8px}.controls button,.controls input,.reset,.action{min-height:44px;background:#24292d;border:1px solid #41484d;border-radius:9px}.controls button{font-size:15px;font-weight:650}.controls input{min-width:0;width:100%;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}.controls button.minus{color:var(--c)}.reset{font-size:12px;padding:0 10px;background:transparent;color:var(--muted)}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:16px 0 12px;background:#1a1e21;border:1px solid var(--line);padding:4px;border-radius:12px}.tabs button{border:0;background:transparent;border-radius:8px;padding:10px 2px;font-size:11px;min-height:54px;color:var(--muted);font-weight:650}.tabs button[aria-selected=true]{background:#35352e;color:var(--accent)}.tab-icon{display:block;font-size:17px;line-height:1;margin-bottom:5px}.section-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:700;margin:0 0 12px}.attributes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.attribute{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;padding:10px 2px;text-align:center;background:#212629}.attribute b{display:block;font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}.attribute span{font-size:11px;color:var(--muted)}.defense{display:flex;justify-content:space-between;align-items:center;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-weight:600}.defense b{font-size:24px;color:var(--accent)}.skills{display:grid;grid-template-columns:1fr 1fr;gap:5px}.skill{min-width:0;background:#22272a;border-radius:7px;padding:9px 7px;display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:12px}.skill b{font-variant-numeric:tabular-nums;color:var(--muted)}.skill.trained{background:#30332e}.skill.trained b{color:var(--accent)}.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:9px}.item h3{font-size:16px;margin:0 0 5px}.item p{font-size:14px;margin:8px 0;color:#d5dbdc;white-space:pre-line}.item-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.item-top span{font-size:12px;color:var(--accent);white-space:nowrap}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.meta div{background:#24292d;border-radius:7px;padding:8px;font-size:13px;overflow-wrap:anywhere}.meta small{display:block;font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}.action{width:100%;margin-top:8px;color:var(--accent);font-weight:700}.empty{padding:28px 12px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}.foot{color:var(--muted);font-size:11px;text-align:center;margin:20px 0 0}.notice{min-height:18px;font-size:12px;color:var(--accent);margin:8px 0 0}.roster{display:grid;gap:10px}.roster a{display:block;border:1px solid var(--line);background:var(--panel);padding:16px;border-radius:12px;text-decoration:none;font-weight:700}.roster small{display:block;color:var(--muted);font-weight:400;margin-top:4px}[hidden]{display:none!important}@media(min-width:600px){.shell{padding:28px 24px}.skill{font-size:14px;padding:12px}.tabs button{font-size:13px}.stat{margin:14px 0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Área do mestre */
+.master-entry{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}.master-entry a{display:flex;justify-content:space-between;align-items:center;border:1px solid #766742;border-radius:12px;padding:16px;background:#29271f;color:var(--accent);text-decoration:none;font-weight:750}.master-entry small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.master-input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:9px;background:#24292d;color:var(--ink);padding:10px 12px;margin:8px 0}.master-label{font-size:13px;color:var(--muted)}.master-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}.master-nav button{min-height:60px;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:#1a1e21;font-size:12px;font-weight:700;overflow-wrap:anywhere}.master-nav button[aria-pressed=true]{border-color:var(--accent);background:#35352e;color:var(--accent)}.master-nav small{display:block;font-size:10px;font-weight:400;margin-bottom:3px;color:var(--muted)}.map-link{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;border:1px solid #766742;background:#29271f;border-radius:12px;padding:14px;margin-bottom:12px;font-weight:750}.map-link small{display:block;color:var(--muted);font-weight:400;font-size:11px}.creature-hp{padding:12px 0;border-top:1px solid var(--line)}.creature-hp:first-of-type{border-top:0}.creature-hp:last-child{padding-bottom:0}.hp-condition{font-size:11px;color:var(--muted)}.hp-condition.hurt{color:#e4c56d}.hp-condition.dead{color:var(--hp)}.creature-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.creature-facts>div{background:#24292d;border-radius:7px;padding:10px;overflow-wrap:anywhere}.creature-facts small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}.creature-facts b{font-size:14px}.creature-facts .wide{grid-column:1/-1}.creature-attrs .attribute b{font-size:clamp(13px,3.6vw,20px)}.creature-actions .item h3{margin:4px 0}.master-note{font-size:13px;line-height:1.55;color:var(--muted)}.master-note strong{color:var(--ink)}.master-heading{font-size:24px;line-height:1.2;letter-spacing:-.03em;margin:0 0 8px}.master-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between}.master-toolbar .reset{min-height:44px}.master-safety{font-size:11px;color:var(--muted);margin-top:12px}.creature-action-type{color:var(--accent);font-size:10px;letter-spacing:.09em;font-weight:700}.master-points{color:var(--hp)}
 </style>
 </head>
 <body><main class="shell"><header class="top"><div><div class="brand">PEN OF LOVE</div><div class="edition">Arquivo de agentes · Desvio</div></div><a id="back" href="?" style="font-size:12px" hidden>Fichas</a></header><div id="app"></div><footer class="foot">PEN OF LOVE · Fichas de RPG<br>Os status são salvos apenas neste navegador.</footer></main>
@@ -179,7 +182,7 @@ const characters = {
 const app=document.getElementById('app');
 const slug=new URLSearchParams(location.search).get('ficha');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function roster(){app.innerHTML=`<section class="id"><div class="eyebrow">Seleção de agente</div><h1>Fichas de personagem</h1>${slug?'<p>Ficha não encontrada. Escolha um agente abaixo.</p>':''}</section><div class="roster">${Object.entries(characters).map(([id,c])=>`<a href="?ficha=${encodeURIComponent(id)}">${esc(c.name)}<small>${esc(c.className)} · ${esc(c.origin)}</small></a>`).join('')}</div>`;}
+function roster(){app.innerHTML=`<section class="id"><div class="eyebrow">Seleção de agente</div><h1>Fichas de personagem</h1>${slug?'<p>Ficha não encontrada. Escolha um agente abaixo.</p>':''}</section><div class="roster">${Object.entries(characters).map(([id,c])=>`<a href="?ficha=${encodeURIComponent(id)}">${esc(c.name)}<small>${esc(c.className)} · ${esc(c.origin)}</small></a>`).join('')}</div><section class="master-entry"><div class="eyebrow" style="margin-bottom:8px">Área separada</div><a href="?ficha=mestre"><span>Mestre<small>Bestiário · Mapa de Desvio</small></span><span aria-hidden="true">→</span></a></section>`;}
 function mount(id,c){
  document.getElementById('back').hidden=false;document.title=`${c.name} · Pen of Love`;
  const key='pen-of-love:status:v1:'+id;const max=c.max;let status={...max};let storageOK=true;
@@ -202,5 +205,196 @@ function mount(id,c){
  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.tab){show(b.dataset.tab);return;}if(b.dataset.stat){const k=b.dataset.stat;const input=document.getElementById(k+'-amount');const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>999){input.reportValidity();document.getElementById('notice').textContent='Informe um número inteiro de 1 a 999.';return;}alter(k,Number(b.dataset.dir)*n);return;}if(b.dataset.cost){const cost=Number(b.dataset.cost);if(status.pe>=cost)alter('pe',-cost);return;}if(b.id==='reset'&&confirm('Restaurar HP, SAN e PE ao máximo?')){status={...max};persist();drawStatus();document.getElementById('notice').textContent='Status restaurados.';}});
  show('status');
 }
-if(slug&&Object.prototype.hasOwnProperty.call(characters,slug))mount(slug,characters[slug]);else roster();
+
+// BESTIÁRIO — dados transcritos das fichas VD 25 de Desvio.
+const creatures = {
+  "clipes": {
+    "name": "Amálgamo de Clipes",
+    "room": "A02",
+    "size": "Pequeno",
+    "count": 3,
+    "hp": 40,
+    "wounded": 20,
+    "defense": 16,
+    "presence": "1d6 mental",
+    "perception": "2d20+5",
+    "initiative": "3d20+5",
+    "fortitude": "1d20+5",
+    "reflex": "3d20+5",
+    "will": "1d20",
+    "resist": "Corte e Perfuração 5 (corpo metálico)",
+    "vuln": "Impacto e elétrico",
+    "attributes": [
+      "3d20",
+      "1d20",
+      "0d20",
+      "1d20",
+      "1d20"
+    ],
+    "speed": "9 m | 6 quadrados",
+    "actions": [
+      [
+        "PADRÃO – AGREDIR",
+        "Enxame de Clipes",
+        "Corpo a corpo ×2",
+        "3d20+5",
+        "1d8+2 corte",
+        "Ao acertar, o alvo faz Reflexos (DT 15). Em falha, fica agarrado pelos clipes."
+      ],
+      [
+        "LIVRE",
+        "Multiplicação Instantânea",
+        "",
+        "",
+        "",
+        "Quando a pilha original é perturbada (ou quando o primeiro Amálgamo sofre dano), mais dois Amálgamos se formam imediatamente a partir dos clipes restantes (máximo de 3 no total). Cada um age no mesmo turno em que surge."
+      ],
+      [
+        "LIVRE",
+        "Desfazer",
+        "",
+        "",
+        "",
+        "Ao chegar a 0 PV, o Amálgamo se desfaz em uma chuva de clipes normais. Os clipes não se regeneram sozinhos."
+      ]
+    ],
+    "note": "Três unidades aparecem na sala A02. Tratar cada uma como criatura individual."
+  },
+  "grampeador": {
+    "name": "Grampeador-Escorpião",
+    "room": "B01",
+    "size": "Pequeno",
+    "count": 2,
+    "hp": 35,
+    "wounded": 17,
+    "defense": 15,
+    "presence": "1d6 mental",
+    "perception": "2d20+5 – Percepção às cegas (vibração)",
+    "initiative": "3d20+5",
+    "fortitude": "1d20+5",
+    "reflex": "3d20+5",
+    "will": "1d20",
+    "resist": "Corte e Perfuração 5 (corpo metálico)",
+    "vuln": "Impacto",
+    "attributes": [
+      "3d20",
+      "1d20",
+      "0d20",
+      "1d20",
+      "1d20"
+    ],
+    "speed": "12 m | 8 quadrados",
+    "actions": [
+      [
+        "PADRÃO – AGREDIR",
+        "Ferrão Grampeador",
+        "Corpo a corpo ×2",
+        "3d20+5",
+        "1d8+2 perfuração",
+        "Ao acertar, o alvo faz Fortitude (DT 15). Em falha, fica sangrando pela cena (1d4 de dano no início de cada turno até ser tratado)."
+      ],
+      [
+        "LIVRE",
+        "Salto de Embosca",
+        "",
+        "",
+        "",
+        "Pode se mover até 6 m e realizar um ataque de Ferrão Grampeador no mesmo turno, sem provocar ataque de oportunidade. Usado tipicamente ao saltar da gaveta."
+      ],
+      [
+        "LIVRE",
+        "Desfazer",
+        "",
+        "",
+        "",
+        "Ao chegar a 0 PV, o Grampeador-Escorpião se desfaz em grampos e metal inerte."
+      ]
+    ],
+    "note": "Dois aparecem ao abrir a gaveta (resultado 5–6 na tabela de B01)."
+  },
+  "impressora": {
+    "name": "Cachorro de Impressora",
+    "room": "C04",
+    "size": "Médio",
+    "count": 1,
+    "hp": 45,
+    "wounded": 22,
+    "defense": 14,
+    "presence": "1d8 mental",
+    "perception": "2d20+5",
+    "initiative": "2d20+5",
+    "fortitude": "2d20+5",
+    "reflex": "2d20+5",
+    "will": "1d20",
+    "resist": "Corte 5 (papel denso)",
+    "vuln": "Fogo e impacto",
+    "attributes": [
+      "2d20",
+      "2d20",
+      "0d20",
+      "1d20",
+      "2d20"
+    ],
+    "speed": "12 m | 8 quadrados",
+    "actions": [
+      [
+        "PADRÃO – AGREDIR",
+        "Mordida de Papel",
+        "Corpo a corpo ×2",
+        "2d20+5",
+        "1d10+3 corte",
+        ""
+      ],
+      [
+        "MOVIMENTO",
+        "Explosão de Papéis",
+        "",
+        "",
+        "1d8 corte",
+        "Solta uma nuvem de papéis cortantes em um raio de 3 m. Todos na área sofrem 1d8 de dano de corte e devem fazer Reflexos (DT 15). Em falha, ficam cego por 1 rodada (olhos cobertos por papel)."
+      ],
+      [
+        "LIVRE",
+        "Desfazer",
+        "",
+        "",
+        "",
+        "Ao chegar a 0 PV, o Cachorro de Impressora se desfaz em uma pilha de papéis amassados e tinta."
+      ]
+    ],
+    "note": "Surge em C04 ao abrir o scanner da impressora. Os papéis flutuam e se amassam formando membros; o scanner vira a boca."
+  }
+};
+const masterKey='pen-of-love:master:creatures:v1';
+let masterOpen=false, selectedCreature='clipes', creatureHP={}, masterStorageOK=true;
+function masterLogin(){
+ document.getElementById('back').hidden=false;
+ document.title='Mestre · Pen of Love';
+ app.innerHTML=`<section class="id"><div class="eyebrow">Arquivo reservado · Desvio</div><h1>Mestre</h1><p class="master-note">Informe a senha para acessar o bestiário e o mapa.</p></section><form class="panel" id="master-login"><label class="master-label" for="master-password">Senha de acesso</label><input class="master-input" id="master-password" type="password" inputmode="numeric" autocomplete="off" required placeholder="Senha"><button class="action" type="submit">Entrar</button><p class="notice" id="master-error" role="alert"></p></form>`;
+ document.getElementById('master-login').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('master-password');if(input.value!=='6969'){document.getElementById('master-error').textContent='Senha incorreta.';input.value='';input.focus();return;}masterOpen=true;loadCreatureHP();drawMaster();});
+}
+function loadCreatureHP(){let saved={};masterStorageOK=true;try{saved=JSON.parse(localStorage.getItem(masterKey)||'{}')||{};}catch(e){masterStorageOK=false;}
+ creatureHP=Object.fromEntries(Object.entries(creatures).map(([id,c])=>[id,Array.from({length:c.count},(_,i)=>Number.isFinite(saved[id]?.[i])?Math.max(0,Math.min(c.hp,Math.trunc(saved[id][i]))):c.hp)]));}
+function saveCreatureHP(){try{localStorage.setItem(masterKey,JSON.stringify(creatureHP));masterStorageOK=true;}catch(e){masterStorageOK=false;}const el=document.getElementById('master-save');if(el)el.textContent=masterStorageOK?'PV salvos automaticamente neste navegador.':'Não foi possível salvar os PV neste navegador.';}
+function creatureFacts(items){return `<div class="creature-facts">${items.map(([label,value,wide])=>`<div${wide?' class="wide"':''}><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join('')}</div>`;}
+function drawMaster(){if(!masterOpen){masterLogin();return;}const c=creatures[selectedCreature];
+ app.innerHTML=`<section class="id"><div class="master-toolbar"><div><div class="eyebrow">Arquivo do mestre · Desvio</div><h1>Bestiário</h1></div><button class="reset" id="master-lock">Bloquear</button></div><div class="tags"><span class="tag">3 espécies</span><span class="tag">6 criaturas</span></div></section>
+ <a class="map-link" href="https://miro.com/app/board/uXjVEFQQcdQ=/" target="_blank" rel="noopener noreferrer"><span>Mapa de Desvio · Miro<small>Abrir quadro do mestre em outra aba</small></span><span aria-hidden="true">↗</span></a>
+ <nav class="master-nav" aria-label="Selecionar criatura">${Object.entries(creatures).map(([id,m])=>`<button type="button" data-creature="${id}" aria-pressed="${id===selectedCreature}"><small>${esc(m.room)}</small>${esc(m.name)}</button>`).join('')}</nav>
+ <section class="panel"><div class="eyebrow">${esc(c.room)} · Energia · VD 25 · Criatura ${esc(c.size)}</div><h2 class="master-heading">${esc(c.name)}</h2>${creatureFacts([['Defesa',c.defense],['Deslocamento',c.speed],['Presença perturbadora','DT 15 · '+c.presence,true],['Imunidade à presença','NEX 25% ou superior',true]])}</section>
+ <section class="panel"><div class="panel-head"><h2>Controle de PV</h2><button type="button" class="reset" id="creature-reset">Restaurar grupo</button></div>${creatureHP[selectedCreature].map((hp,i)=>`<div class="creature-hp stat" style="--c:var(--hp)"><div class="stat-head"><span class="stat-title">${esc(c.name)} ${c.count>1?String(i+1):''}<br><span id="condition-${i}" class="hp-condition"></span></span><span class="stat-value"><span id="creature-hp-${i}">${hp}</span><small> / ${c.hp}</small></span></div><div class="meter" id="creature-meter-${i}" role="progressbar" aria-label="PV da criatura ${i+1}" aria-valuemin="0" aria-valuemax="${c.hp}"><span id="creature-bar-${i}"></span></div><div class="controls"><button type="button" class="minus" data-unit="${i}" data-dir="-1">− PV</button><input type="number" min="1" max="999" step="1" inputmode="numeric" value="1" id="creature-amount-${i}" aria-label="Quantidade de PV da criatura ${i+1}"><button type="button" data-unit="${i}" data-dir="1">+ PV</button></div></div>`).join('')}<p class="notice" id="master-notice" role="status"></p><div class="save" id="master-save"></div><p class="master-note">Machucado: ${c.wounded} PV ou menos.</p></section>
+ <section class="panel"><h2 class="section-title">Sentidos e testes</h2>${creatureFacts([['Percepção',c.perception,true],['Iniciativa',c.initiative],['Fortitude',c.fortitude],['Reflexos',c.reflex],['Vontade',c.will]])}</section>
+ <section class="panel"><h2 class="section-title">Atributos</h2><div class="attributes creature-attrs">${['AGI','FOR','INT','PRE','VIG'].map((a,i)=>`<div class="attribute" style="--c:var(--accent)"><span>${a}</span><b>${esc(c.attributes[i])}</b></div>`).join('')}</div></section>
+ <section class="panel"><h2 class="section-title">Resistências e vulnerabilidades</h2>${creatureFacts([['Resistências',c.resist,true],['Vulnerabilidades',c.vuln,true]])}</section>
+ <section class="creature-actions"><h2 class="section-title">Ações</h2>${c.actions.map(([type,name,range,test,damage,desc])=>`<article class="item"><div class="creature-action-type">${esc(type)}</div><h3>${esc(name)}</h3>${range?`<div class="master-note">${esc(range)}</div>`:''}${test||damage?creatureFacts([['Teste',test],['Dano',damage]].filter(([,v])=>v)):''}${desc?`<p>${esc(desc)}</p>`:''}</article>`).join('')}</section>
+ <section class="panel master-note"><strong>Nota do mestre</strong><br>${esc(c.note)}</section>`;
+ updateCreatureHP();
+ app.querySelectorAll('[data-creature]').forEach(b=>b.addEventListener('click',()=>{selectedCreature=b.dataset.creature;drawMaster();}));
+ app.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.unit);const input=document.getElementById('creature-amount-'+i);const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>999){input.reportValidity();document.getElementById('master-notice').textContent='Informe um número inteiro de 1 a 999.';return;}const old=creatureHP[selectedCreature][i];creatureHP[selectedCreature][i]=Math.max(0,Math.min(c.hp,old+n*Number(b.dataset.dir)));saveCreatureHP();updateCreatureHP();document.getElementById('master-notice').textContent=`Criatura ${i+1}: ${old} → ${creatureHP[selectedCreature][i]} PV`;}));
+ document.getElementById('creature-reset').addEventListener('click',()=>{if(confirm('Restaurar todos os PV deste grupo de criaturas?')){creatureHP[selectedCreature]=Array(c.count).fill(c.hp);saveCreatureHP();updateCreatureHP();document.getElementById('master-notice').textContent='Grupo restaurado.';}});
+ document.getElementById('master-lock').addEventListener('click',()=>{masterOpen=false;masterLogin();});
+}
+function updateCreatureHP(){const c=creatures[selectedCreature];creatureHP[selectedCreature].forEach((hp,i)=>{document.getElementById('creature-hp-'+i).textContent=hp;document.getElementById('creature-bar-'+i).style.width=(100*hp/c.hp)+'%';document.getElementById('creature-meter-'+i).setAttribute('aria-valuenow',hp);const el=document.getElementById('condition-'+i);el.textContent=hp===0?'Derrotado':hp<=c.wounded?'Machucado':'Ativo';el.className='hp-condition'+(hp===0?' dead':hp<=c.wounded?' hurt':'');});document.getElementById('master-save').textContent=masterStorageOK?'PV salvos automaticamente neste navegador.':'Armazenamento indisponível neste navegador.';}
+
+if(slug==='mestre')masterLogin();else if(slug&&Object.prototype.hasOwnProperty.call(characters,slug))mount(slug,characters[slug]);else roster();
 </script></body></html>
