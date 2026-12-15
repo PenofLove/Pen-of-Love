@@ -12,7 +12,7 @@
 // BASE DE PERSONAGENS: adicione outras fichas aqui, usando uma chave única na URL.
 const characters = {
  'mario-nascimento': {
-  name:'Mario Nascimento', className:'Combatente', origin:'Policial', max:{hp:30,san:22,pe:10}, defense:16,
+  name:'Mario Nascimento', className:'Combatente', origin:'Policial', max:{hp:34,san:22,pe:10}, defense:16,
   attributes:[['Determinação','DET',1,'#e58282'],['Força','FOR',3,'#8dcc91'],['Agilidade','AGI',2,'#c6a3ef'],['Inteligência','INT',1,'#e4c56d'],['Resistência','RES',2,'#8db6f2']],
   skills:{'Atletismo':5,'Atualidades':0,'Ciência':0,'Diplomacia':0,'Enganação':0,'Fortitude':5,'Furtividade':0,'Intimidação':0,'Intuição':0,'Investigação':0,'Luta':5,'Medicina':0,'Energia':0,'Percepção':5,'Pilotagem':0,'Pontaria':5,'Prestidigitação':0,'Profissão':0,'Reflexos':0,'Religião':0,'Tática':0,'Tecnologia':0,'Vontade':5},
   abilities:[{name:'Ataque especial',cost:2,description:'Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano.'}],
@@ -24,7 +24,157 @@ const characters = {
    {name:'Flash Bang',type:'Bomba',quantity:1,description:'Seres na área ficam atordoados por 1 rodada (Fortitude DT Agi reduz para ofuscado e surdo por uma rodada).'},
    {name:'Óculos Escuros',type:'Item',quantity:1,description:'Impede que você fique ofuscado'}
   ], rituals:[]
- }
+ },
+ "barbara-souza": {
+  "name": "Barbara Souza",
+  "className": "Combatente",
+  "origin": "Acadêmico",
+  "max": {
+    "hp": 32,
+    "san": 22,
+    "pe": 10
+  },
+  "defense": 14,
+  "attributes": [
+    [
+      "Determinação",
+      "DET",
+      1,
+      "#e58282"
+    ],
+    [
+      "Força",
+      "FOR",
+      3,
+      "#8dcc91"
+    ],
+    [
+      "Agilidade",
+      "AGI",
+      2,
+      "#c6a3ef"
+    ],
+    [
+      "Inteligência",
+      "INT",
+      2,
+      "#e4c56d"
+    ],
+    [
+      "Resistência",
+      "RES",
+      1,
+      "#8db6f2"
+    ]
+  ],
+  "skills": {
+    "Atletismo": 5,
+    "Atualidades": 0,
+    "Ciência": 5,
+    "Diplomacia": 0,
+    "Enganação": 0,
+    "Fortitude": 0,
+    "Furtividade": 5,
+    "Intimidação": 0,
+    "Intuição": 0,
+    "Investigação": 5,
+    "Luta": 5,
+    "Medicina": 0,
+    "Energia": 0,
+    "Percepção": 5,
+    "Pilotagem": 0,
+    "Pontaria": 0,
+    "Prestidigitação": 0,
+    "Profissão": 0,
+    "Reflexos": 5,
+    "Religião": 0,
+    "Tática": 5,
+    "Tecnologia": 0,
+    "Vontade": 5
+  },
+  "abilities": [
+    {
+      "name": "Ataque especial",
+      "cost": 2,
+      "description": "Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano."
+    },
+    {
+      "name": "Saber é poder",
+      "cost": 2,
+      "description": "Quando faz um teste usando Intelecto, você pode gastar 2 PE para receber +5 nesse teste."
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Machado",
+      "type": "Arma",
+      "range": "Corpo a Corpo",
+      "damage": "1d8",
+      "critical": "x3",
+      "quantity": 1
+    },
+    {
+      "name": "Revólver",
+      "type": "Arma",
+      "range": "Longo",
+      "damage": "2d6",
+      "critical": "19/x3",
+      "reload": "2 Balas curtas (4 cenas)",
+      "quantity": 1
+    },
+    {
+      "name": "Flash Bang",
+      "type": "Bomba",
+      "quantity": 2,
+      "description": "Produz um estouro barulhento e luminoso. Seres na área ficam atordoados por 1 rodada (Fortitude DT Agi reduz para ofuscado e surdo por uma rodada)."
+    },
+    {
+      "name": "Granada de fumaça",
+      "type": "Bomba",
+      "quantity": 1,
+      "description": "Produz uma fumaça espessa e escura. Seres na área ficam cegos e sob camuflagem total. A fumaça dura 2 rodadas."
+    },
+    {
+      "name": "Corda",
+      "type": "Item",
+      "quantity": 1,
+      "description": "Um rolo com 10 metros de corda resistente. Possui diversas utilidades: pode ajudar a descer um buraco ou prédio (+5 em testes de Atletismo nessas situações), amarrar pessoas inconscientes etc."
+    },
+    {
+      "name": "Equipamento de sobrevivência",
+      "type": "Item",
+      "quantity": 1,
+      "description": "Uma mochila com saco de dormir, panelas, GPS e outros itens úteis para sobreviver no mato. Fornece +5 em testes de Sobrevivência para acampar e orientar-se e permite que você faça esses testes sem treinamento."
+    },
+    {
+      "name": "Corrente",
+      "type": "Arma",
+      "range": "Curto",
+      "damage": "1d8",
+      "critical": "x2",
+      "quantity": 1,
+      "description": "A corrente fornece +2 em testes para desarmar e derrubar."
+    },
+    {
+      "name": "Pé de cabra",
+      "type": "Item",
+      "quantity": 1,
+      "description": "Esta barra de ferro fornece +5 em testes de Força para arrombar portas."
+    },
+    {
+      "name": "Soqueira",
+      "type": "Item",
+      "quantity": 1,
+      "description": "Esta peça de metal é usada entre os dedos e permite socos mais perigosos — fornece +1 em rolagens de dano desarmado."
+    },
+    {
+      "name": "Isqueiro",
+      "type": "Item",
+      "quantity": 0.5
+    }
+  ],
+  "rituals": []
+}
 };
 const app=document.getElementById('app');
 const slug=new URLSearchParams(location.search).get('ficha');
