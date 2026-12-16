@@ -8,6 +8,7 @@
 
 /* Área do mestre */
 .master-entry{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}.master-entry a{display:flex;justify-content:space-between;align-items:center;border:1px solid #766742;border-radius:12px;padding:16px;background:#29271f;color:var(--accent);text-decoration:none;font-weight:750}.master-entry small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.master-input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:9px;background:#24292d;color:var(--ink);padding:10px 12px;margin:8px 0}.master-label{font-size:13px;color:var(--muted)}.master-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}.master-nav button{min-height:60px;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:#1a1e21;font-size:12px;font-weight:700;overflow-wrap:anywhere}.master-nav button[aria-pressed=true]{border-color:var(--accent);background:#35352e;color:var(--accent)}.master-nav small{display:block;font-size:10px;font-weight:400;margin-bottom:3px;color:var(--muted)}.map-link{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;border:1px solid #766742;background:#29271f;border-radius:12px;padding:14px;margin-bottom:12px;font-weight:750}.map-link small{display:block;color:var(--muted);font-weight:400;font-size:11px}.creature-hp{padding:12px 0;border-top:1px solid var(--line)}.creature-hp:first-of-type{border-top:0}.creature-hp:last-child{padding-bottom:0}.hp-condition{font-size:11px;color:var(--muted)}.hp-condition.hurt{color:#e4c56d}.hp-condition.dead{color:var(--hp)}.creature-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.creature-facts>div{background:#24292d;border-radius:7px;padding:10px;overflow-wrap:anywhere}.creature-facts small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}.creature-facts b{font-size:14px}.creature-facts .wide{grid-column:1/-1}.creature-attrs .attribute b{font-size:clamp(13px,3.6vw,20px)}.creature-actions .item h3{margin:4px 0}.master-note{font-size:13px;line-height:1.55;color:var(--muted)}.master-note strong{color:var(--ink)}.master-heading{font-size:24px;line-height:1.2;letter-spacing:-.03em;margin:0 0 8px}.master-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between}.master-toolbar .reset{min-height:44px}.master-safety{font-size:11px;color:var(--muted);margin-top:12px}.creature-action-type{color:var(--accent);font-size:10px;letter-spacing:.09em;font-weight:700}.master-points{color:var(--hp)}
+.variable-ritual{grid-template-columns:minmax(58px,80px) 1fr;margin-top:6px}.variable-ritual .action{margin-top:0;font-size:13px;padding:6px 8px}
 </style>
 </head>
 <body><main class="shell"><header class="top"><div><div class="brand">PEN OF LOVE</div><div class="edition">Arquivo de agentes · Desvio</div></div><a id="back" href="?" style="font-size:12px" hidden>Fichas</a></header><div id="app"></div><footer class="foot">PEN OF LOVE · Fichas de RPG<br>Os status são salvos apenas neste navegador.</footer></main>
@@ -177,12 +178,143 @@ const characters = {
     }
   ],
   "rituals": []
+},
+ "petra-alencar": {
+  "name": "Petra Alencar",
+  "className": "Energizador de dano",
+  "origin": "Trambiqueiro",
+  "max": {
+    "hp": 26,
+    "san": 25,
+    "pe": 15
+  },
+  "defense": 15,
+  "attributes": [
+    [
+      "Determinação",
+      "DET",
+      2,
+      "#e58282"
+    ],
+    [
+      "Força",
+      "FOR",
+      1,
+      "#8dcc91"
+    ],
+    [
+      "Agilidade",
+      "AGI",
+      3,
+      "#c6a3ef"
+    ],
+    [
+      "Inteligência",
+      "INT",
+      2,
+      "#e4c56d"
+    ],
+    [
+      "Resistência",
+      "RES",
+      1,
+      "#8db6f2"
+    ]
+  ],
+  "skills": {
+    "Atletismo": 0,
+    "Atualidades": 0,
+    "Ciência": 0,
+    "Diplomacia": 0,
+    "Enganação": 5,
+    "Fortitude": 0,
+    "Furtividade": 5,
+    "Intimidação": 5,
+    "Intuição": 0,
+    "Investigação": 5,
+    "Luta": 0,
+    "Medicina": 0,
+    "Energia": 5,
+    "Percepção": 5,
+    "Pilotagem": 0,
+    "Pontaria": 5,
+    "Prestidigitação": 0,
+    "Profissão (Crime)": 5,
+    "Reflexos": 0,
+    "Religião": 0,
+    "Tática": 0,
+    "Tecnologia": 0,
+    "Vontade": 5
+  },
+  "abilities": [
+    {
+      "name": "Ataque especial",
+      "cost": 2,
+      "description": "Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano."
+    },
+    {
+      "name": "Impostor",
+      "cost": 2,
+      "description": "Uma vez por cena, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Enganação."
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Revólver",
+      "type": "Arma",
+      "range": "Longo",
+      "damage": "2d6",
+      "critical": "19/x3",
+      "reload": "1 Bala curta (2 cenas)",
+      "quantity": 1
+    },
+    {
+      "name": "Espingarda",
+      "type": "Arma",
+      "range": "curto (longo /2)",
+      "damage": "4d6",
+      "critical": "x3",
+      "reload": "1 cartucho (1 cena)",
+      "quantity": 2
+    },
+    {
+      "name": "Punhal",
+      "type": "Arma",
+      "range": "Corpo a Corpo",
+      "damage": "1d4+Agi",
+      "critical": "x3",
+      "quantity": 1,
+      "description": "Arma ágil, pode ser usado AGILIDADE no teste de ataque."
+    }
+  ],
+  "rituals": [
+    {
+      "name": "Telecinese",
+      "cost": null,
+      "description": "Usuário usa a energia roxa para controlar um objeto com a mente."
+    },
+    {
+      "name": "Sopro do caos",
+      "cost": 3,
+      "description": "Usuário usa a energia roxa para controlar a força da natureza do vento."
+    },
+    {
+      "name": "Eletrocussão",
+      "cost": 2,
+      "description": "Você manifesta e dispara uma corrente elétrica contra o alvo. 3d6 de dano de eletricidade e fica Vulnerável por uma rodada. Se passar no teste de resistência, sofre metade do dano e evita a condição."
+    },
+    {
+      "name": "Chamas do caos",
+      "cost": 2,
+      "description": "Você manipula o calor e o fogo. Ao conjurar o ritual, escolha um dos seguintes efeitos:\nFagulha: Faz surgir uma labareda de fogo que se jogada em um alvo causa 2d6 de dano de queimadura;\nChamejar: imbui uma arma com fogo, fazendo ela causa +1d6 de queimadura."
+    }
+  ]
 }
 };
 const app=document.getElementById('app');
 const slug=new URLSearchParams(location.search).get('ficha');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function roster(){app.innerHTML=`<section class="id"><div class="eyebrow">Seleção de agente</div><h1>Fichas de personagem</h1>${slug?'<p>Ficha não encontrada. Escolha um agente abaixo.</p>':''}</section><div class="roster">${Object.entries(characters).map(([id,c])=>`<a href="?ficha=${encodeURIComponent(id)}">${esc(c.name)}<small>${esc(c.className)} · ${esc(c.origin)}</small></a>`).join('')}</div><section class="master-entry"><div class="eyebrow" style="margin-bottom:8px">Área separada</div><a href="?ficha=mestre"><span>Mestre<small>Sai fora</small></span><span aria-hidden="true">→</span></a></section>`;}
+function roster(){app.innerHTML=`<section class="id"><div class="eyebrow">Seleção de agente</div><h1>Fichas de personagem</h1>${slug?'<p>Ficha não encontrada. Escolha um agente abaixo.</p>':''}</section><div class="roster">${Object.entries(characters).map(([id,c])=>`<a href="?ficha=${encodeURIComponent(id)}">${esc(c.name)}<small>${esc(c.className)} · ${esc(c.origin)}</small></a>`).join('')}</div><section class="master-entry"><div class="eyebrow" style="margin-bottom:8px">Área separada</div><a href="?ficha=mestre"><span>Mestre<small>Bestiário · Mapa de Desvio</small></span><span aria-hidden="true">→</span></a></section>`;}
 function mount(id,c){
  document.getElementById('back').hidden=false;document.title=`${c.name} · Pen of Love`;
  const key='pen-of-love:status:v1:'+id;const max=c.max;let status={...max};let storageOK=true;
@@ -192,7 +324,7 @@ function mount(id,c){
  app.innerHTML=`<section class="id"><div class="eyebrow">Ficha de agente</div><h1>${esc(c.name)}</h1><div class="tags"><span class="tag">${esc(c.className)}</span><span class="tag">${esc(c.origin)}</span></div></section>
  <section class="panel"><div class="panel-head"><h2>Condição atual</h2><button class="reset" id="reset" type="button">Restaurar tudo</button></div>${statDefs.map(([k,n,s,col])=>`<div class="stat" style="--c:var(${col})"><div class="stat-head"><span class="stat-title">${n} · ${s}</span><span class="stat-value"><span id="${k}-value"></span><small> / ${max[k]}</small></span></div><div class="meter" id="${k}-meter" role="progressbar" aria-label="${n}" aria-valuemin="0" aria-valuemax="${max[k]}"><span id="${k}-bar"></span></div><div class="controls"><button class="minus" data-stat="${k}" data-dir="-1" aria-label="Diminuir ${s}">− ${s}</button><input id="${k}-amount" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" aria-label="Quantidade de ${s}"><button data-stat="${k}" data-dir="1" aria-label="Aumentar ${s}">+ ${s}</button></div></div>`).join('')}<p id="notice" class="notice" role="status"></p><div id="save" class="save"></div></section>
  <nav class="tabs" role="tablist" aria-label="Seções da ficha">${tabs.map(([id,ic,label],i)=>`<button type="button" role="tab" id="tab-${id}" aria-controls="content" aria-selected="${i===0}" data-tab="${id}"><span class="tab-icon" aria-hidden="true">${ic}</span>${label}</button>`).join('')}</nav><section id="content" role="tabpanel" aria-labelledby="tab-status"></section>`;
- function drawStatus(){for(const [k] of statDefs){document.getElementById(k+'-value').textContent=status[k];document.getElementById(k+'-bar').style.width=(max[k]?100*status[k]/max[k]:0)+'%';document.getElementById(k+'-meter').setAttribute('aria-valuenow',status[k]);}document.getElementById('save').textContent=storageOK?'Salvamento local automático':'Armazenamento indisponível: não feche a página.';app.querySelectorAll('[data-cost]').forEach(b=>b.disabled=status.pe<Number(b.dataset.cost));} 
+ function drawStatus(){for(const [k] of statDefs){document.getElementById(k+'-value').textContent=status[k];document.getElementById(k+'-bar').style.width=(max[k]?100*status[k]/max[k]:0)+'%';document.getElementById(k+'-meter').setAttribute('aria-valuenow',status[k]);}document.getElementById('save').textContent=storageOK?'Salvamento local automático':'Armazenamento indisponível: não feche a página.';app.querySelectorAll('[data-cost]').forEach(b=>b.disabled=status.pe<Number(b.dataset.cost));app.querySelectorAll('[data-variable-cost]').forEach(b=>{const input=document.getElementById(b.dataset.variableCost);const n=Number(input.value);b.disabled=!Number.isInteger(n)||n<1||n>status.pe;input.max=status.pe;});}
  function persist(){try{localStorage.setItem(key,JSON.stringify(status));storageOK=true;}catch(e){storageOK=false;}}
  function alter(k,delta){const old=status[k];status[k]=Math.max(0,Math.min(max[k],old+delta));persist();drawStatus();document.getElementById('notice').textContent=`${k.toUpperCase()}: ${old} → ${status[k]}`;}
  function show(tab){const section=document.getElementById('content');section.setAttribute('aria-labelledby','tab-'+tab);app.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
@@ -200,9 +332,10 @@ function mount(id,c){
  if(tab==='skills'){section.innerHTML=`<div class="panel"><h2 class="section-title">Perícias · ${Object.keys(c.skills).length}</h2><div class="skills">${Object.entries(c.skills).sort(([a],[b])=>a.localeCompare(b,'pt-BR')).map(([n,v])=>`<div class="skill ${v>0?'trained':''}"><span>${esc(n)}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}</div></div>`;}
  if(tab==='abilities'){section.innerHTML=`<h2 class="section-title">Habilidades</h2>${c.abilities.map(a=>`<article class="item"><div class="item-top"><h3>${esc(a.name)}</h3><span>${a.cost} PE</span></div><p>${esc(a.description)}</p><button class="action" data-cost="${a.cost}" data-ability="${esc(a.name)}">Usar · gastar ${a.cost} PE</button></article>`).join('')||'<div class="panel empty">Você não possui habilidades.</div>'}`;}
  if(tab==='weapons'){section.innerHTML=`<h2 class="section-title">Armas e inventário</h2>${c.equipment.map(a=>`<article class="item"><div class="item-top"><h3>${esc(a.name)}</h3><span>${esc(a.type)} · ×${a.quantity}</span></div>${a.damage?`<div class="meta">${[['Dano',a.damage],['Crítico',a.critical],['Alcance',a.range],['Recarga',a.reload]].filter(([,v])=>v).map(([n,v])=>`<div><small>${n}</small>${esc(v)}</div>`).join('')}</div>`:''}${a.description?`<p>${esc(a.description)}</p>`:''}</article>`).join('')}`;}
- if(tab==='rituals'){section.innerHTML=c.rituals.length?`<h2 class="section-title">Rituais</h2>${c.rituals.map(r=>`<article class="item"><h3>${esc(r.name)}</h3><p>${esc(r.description)}</p><button class="action" data-cost="${r.cost}">Conjurar · gastar ${r.cost} PE</button></article>`).join('')}`:'<div class="panel empty"><strong>Você não possui rituais</strong></div>';}
+ if(tab==='rituals'){section.innerHTML=c.rituals.length?`<h2 class="section-title">Rituais</h2>${c.rituals.map((r,i)=>`<article class="item"><div class="item-top"><h3>${esc(r.name)}</h3><span>${r.cost===null?'PE variável':r.cost+' PE'}</span></div><p>${esc(r.description)}</p>${r.cost===null?`<label class="master-label" for="ritual-cost-${i}">Custo em PE</label><div class="controls variable-ritual"><input id="ritual-cost-${i}" data-variable-input type="number" min="1" max="${status.pe}" step="1" value="1" inputmode="numeric"><button class="action" data-variable-cost="ritual-cost-${i}">Conjurar · gastar PE informado</button></div>`:`<button class="action" data-cost="${r.cost}">Conjurar · gastar ${r.cost} PE</button>`}</article>`).join('')}`:'<div class="panel empty"><strong>Você não possui rituais</strong></div>';}
  drawStatus();}
- app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.tab){show(b.dataset.tab);return;}if(b.dataset.stat){const k=b.dataset.stat;const input=document.getElementById(k+'-amount');const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>999){input.reportValidity();document.getElementById('notice').textContent='Informe um número inteiro de 1 a 999.';return;}alter(k,Number(b.dataset.dir)*n);return;}if(b.dataset.cost){const cost=Number(b.dataset.cost);if(status.pe>=cost)alter('pe',-cost);return;}if(b.id==='reset'&&confirm('Restaurar HP, SAN e PE ao máximo?')){status={...max};persist();drawStatus();document.getElementById('notice').textContent='Status restaurados.';}});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.tab){show(b.dataset.tab);return;}if(b.dataset.stat){const k=b.dataset.stat;const input=document.getElementById(k+'-amount');const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>999){input.reportValidity();document.getElementById('notice').textContent='Informe um número inteiro de 1 a 999.';return;}alter(k,Number(b.dataset.dir)*n);return;}if(b.dataset.variableCost){const input=document.getElementById(b.dataset.variableCost);const cost=Number(input.value);if(Number.isInteger(cost)&&cost>=1&&cost<=status.pe)alter('pe',-cost);return;}if(b.dataset.cost){const cost=Number(b.dataset.cost);if(status.pe>=cost)alter('pe',-cost);return;}if(b.id==='reset'&&confirm('Restaurar HP, SAN e PE ao máximo?')){status={...max};persist();drawStatus();document.getElementById('notice').textContent='Status restaurados.';}});
+ app.addEventListener('input',e=>{if(e.target.matches('[data-variable-input]'))drawStatus();});
  show('status');
 }
 
