@@ -325,6 +325,144 @@ const characters = {
       "description": "Você manipula o calor e o fogo. Ao conjurar o ritual, escolha um dos seguintes efeitos:\nFagulha: Faz surgir uma labareda de fogo que se jogada em um alvo causa 2d6 de dano de queimadura;\nChamejar: imbui uma arma com fogo, fazendo ela causa +1d6 de queimadura."
     }
   ]
+},
+ "vitor-araujo": {
+  "name": "Vitor Araújo",
+  "className": "Energizador de suporte",
+  "origin": "Investigador",
+  "max": {
+    "hp": 20,
+    "san": 34,
+    "pe": 17
+  },
+  "defense": 15,
+  "attributes": [
+    [
+      "Determinação",
+      "DET",
+      2,
+      "#e58282"
+    ],
+    [
+      "Força",
+      "FOR",
+      1,
+      "#8dcc91"
+    ],
+    [
+      "Agilidade",
+      "AGI",
+      3,
+      "#c6a3ef"
+    ],
+    [
+      "Inteligência",
+      "INT",
+      3,
+      "#e4c56d"
+    ],
+    [
+      "Resistência",
+      "RES",
+      1,
+      "#8db6f2"
+    ]
+  ],
+  "skills": {
+    "Atletismo": 5,
+    "Atualidades": 0,
+    "Ciência": 0,
+    "Diplomacia": 0,
+    "Enganação": 0,
+    "Fortitude": 0,
+    "Furtividade": 5,
+    "Intimidação": 0,
+    "Intuição": 0,
+    "Investigação": 5,
+    "Luta": 0,
+    "Medicina": 5,
+    "Energia": 5,
+    "Percepção": 5,
+    "Pilotagem": 0,
+    "Pontaria": 5,
+    "Prestidigitação": 0,
+    "Profissão": 0,
+    "Reflexos": 5,
+    "Religião": 0,
+    "Tática": 5,
+    "Tecnologia": 5,
+    "Vontade": 5
+  },
+  "abilities": [
+    {
+      "name": "Faro para pistas",
+      "cost": 1,
+      "description": "Uma vez por cena, quando fizer um teste para procurar pistas, você pode gastar 1 PE para receber +5 nesse teste."
+    },
+    {
+      "name": "Ampliar ritual",
+      "cost": 2,
+      "description": "Quando lança um ritual, você pode gastar +2 PE para aumentar seu alcance em um passo (de curto para médio, de médio para longo ou de longo para extremo) ou dobrar sua área de efeito."
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Câmera paranormal",
+      "type": "Item/Arma",
+      "quantity": 1,
+      "description": "Alcance médio.\n1 PE: tirar foto de um ser que estiver olhando para a câmera ofusca o alvo por um turno. Essa câmera encantada com energia amarela pode ser usada como conduíte de rituais: tirar fotos com ela faz com que seres nessa foto recebam o efeito de rituais."
+    },
+    {
+      "name": "Pé de cabra",
+      "type": "Arma",
+      "range": "Corpo a Corpo",
+      "damage": "1d6/1d8",
+      "critical": "x2",
+      "quantity": 1,
+      "description": "Você pode empunhar um bastão com uma mão (dano 1d6) ou com as duas (dano 1d8). Fornece +5 em testes de Força para arrombar portas."
+    },
+    {
+      "name": "Arpéu",
+      "type": "Item",
+      "quantity": 1,
+      "description": "Um gancho de aço amarrado na ponta de uma corda para se fixar em muros, janelas, parapeitos de prédios... Prender um arpéu exige um teste de Pontaria (DT 15). Subir um muro com a ajuda de uma corda fornece +5 no teste de Atletismo."
+    },
+    {
+      "name": "Celular",
+      "type": "Item",
+      "quantity": 0.5,
+      "description": "Serve para tirar fotos, gravar áudios e vídeos, acessar a internet e até, veja só, ligar para outras pessoas. Se tiver acesso à internet, fornece +2 em testes de perícia que envolvam adquirir informações. Por fim, possui uma lanterna fraca, mas útil na falta de um equipamento melhor, que ilumina em um cone de 4,5m."
+    },
+    {
+      "name": "Cicatrizante",
+      "consumable": true,
+      "type": "Item",
+      "quantity": 2,
+      "description": "Cura 2d8+2."
+    }
+  ],
+  "rituals": [
+    {
+      "name": "Amaldiçoar arma",
+      "cost": 1,
+      "description": "Usuário imbui uma arma de sua escolha com energia amarela. +1d6 de dano."
+    },
+    {
+      "name": "Tela de ruído",
+      "cost": 4,
+      "description": "Usuário cria uma película protetora ao redor do alvo. 40 de HP temporário."
+    },
+    {
+      "name": "Luz",
+      "cost": 1,
+      "description": "Cria até 4 esferas de luz amarela que flutuam no ar e podem ser controladas à sua vontade; as esferas podem voar a até 9 metros de você. Revela seres camuflados no raio da luz."
+    },
+    {
+      "name": "Amaldiçoar tecnologia",
+      "cost": 2,
+      "description": "O usuário cria uma modificação para algum item ou arma à sua escolha. Modifica item ou arma à escolha."
+    }
+  ]
 }
 };
 const app=document.getElementById('app');
@@ -338,12 +476,13 @@ function mount(id,c){
  const invKey='pen-of-love:inventory:v1:'+id;
  // Munição é contada em cenas, lidas de "(N cenas)". Bombas são contadas por unidade.
  const scenes=a=>{const m=/\((\d+)\s*cenas?\)/i.exec(a.reload||'');return m?Number(m[1]):null;};
- const stockMax=a=>a.type==='Bomba'?a.quantity:scenes(a);
+ const single=a=>a.type==='Bomba'||a.consumable===true;
+ const stockMax=a=>single(a)?a.quantity:scenes(a);
  const fullStock=()=>Object.fromEntries(c.equipment.filter(a=>stockMax(a)!==null).map(a=>[a.name,stockMax(a)]));
  let stock=fullStock();
  try{const prev=JSON.parse(localStorage.getItem(invKey)||'null');if(prev)for(const k of Object.keys(stock)){if(Number.isFinite(prev[k]))stock[k]=Math.max(0,Math.min(stock[k],Math.trunc(prev[k])));}}catch(e){storageOK=false;}
  function saveStock(){try{localStorage.setItem(invKey,JSON.stringify(stock));}catch(e){storageOK=false;drawStatus();}}
- function stockControls(a){const n=stock[a.name];if(n===undefined)return '';const name=esc(a.name);if(a.type==='Bomba')return `<div class="stock"><span>Restantes <b>${n}</b></span><button type="button" data-bomb="${name}">Usar 1</button></div>`;return `<div class="stock${n===0?' out':''}"><span>${n===0?'Sem munição':'Munição'} <b>${n}</b> ${n===1?'cena':'cenas'}</span><span class="stock-buttons"><button type="button" data-ammo="${name}" data-dir="-1" aria-label="Gastar 1 cena de munição de ${name}" ${n===0?'disabled':''}>− 1</button><button type="button" data-ammo="${name}" data-dir="1" aria-label="Recuperar 1 cena de munição de ${name}" ${n===stockMax(a)?'disabled':''}>+ 1</button></span></div>`;}
+ function stockControls(a){const n=stock[a.name];if(n===undefined)return '';const name=esc(a.name);if(single(a))return `<div class="stock"><span>Restantes <b>${n}</b></span><button type="button" data-bomb="${name}">Usar 1</button></div>`;return `<div class="stock${n===0?' out':''}"><span>${n===0?'Sem munição':'Munição'} <b>${n}</b> ${n===1?'cena':'cenas'}</span><span class="stock-buttons"><button type="button" data-ammo="${name}" data-dir="-1" aria-label="Gastar 1 cena de munição de ${name}" ${n===0?'disabled':''}>− 1</button><button type="button" data-ammo="${name}" data-dir="1" aria-label="Recuperar 1 cena de munição de ${name}" ${n===stockMax(a)?'disabled':''}>+ 1</button></span></div>`;}
  const statDefs=[['hp','Vida','HP','--hp'],['san','Sanidade','SAN','--san'],['pe','Esforço','PE','--pe']];
  const tabs=[['status','◈','Status'],['skills','≡','Perícias'],['abilities','✦','Habilidades'],['weapons','⚔','Armas'],['rituals','◎','Rituais']];
  app.innerHTML=`<section class="id"><div class="eyebrow">Ficha de agente</div><h1>${esc(c.name)}</h1><div class="tags"><span class="tag">${esc(c.className)}</span><span class="tag">${esc(c.origin)}</span></div></section>
@@ -356,10 +495,10 @@ function mount(id,c){
  if(tab==='status'){section.innerHTML=`<div class="panel"><h2 class="section-title">Atributos</h2><div class="attributes">${c.attributes.map(([name,abbr,val,col])=>`<div class="attribute" style="--c:${esc(col)}" title="${esc(name)}"><span>${esc(abbr)}</span><b>${val}</b></div>`).join('')}</div><div class="defense">Defesa <b>${c.defense}</b></div></div>`;}
  if(tab==='skills'){section.innerHTML=`<div class="panel"><h2 class="section-title">Perícias · ${Object.keys(c.skills).length}</h2><div class="skills">${Object.entries(c.skills).sort(([a],[b])=>a.localeCompare(b,'pt-BR')).map(([n,v])=>`<div class="skill ${v>0?'trained':''}"><span>${esc(n)}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}</div></div>`;}
  if(tab==='abilities'){section.innerHTML=`<h2 class="section-title">Habilidades</h2>${c.abilities.map(a=>`<article class="item"><div class="item-top"><h3>${esc(a.name)}</h3><span>${a.cost} PE</span></div><p>${esc(a.description)}</p><button class="action" data-cost="${a.cost}" data-ability="${esc(a.name)}">Usar · gastar ${a.cost} PE</button></article>`).join('')||'<div class="panel empty">Você não possui habilidades.</div>'}`;}
- if(tab==='weapons'){section.innerHTML=`<h2 class="section-title">Armas e inventário</h2>${c.equipment.filter(a=>!(a.type==='Bomba'&&stock[a.name]===0)).map(a=>`<article class="item"><div class="item-top"><h3>${esc(a.name)}</h3><span>${esc(a.type)} · ×${a.type==='Bomba'?stock[a.name]:a.quantity}</span></div>${a.damage?`<div class="meta">${[['Dano',a.damage],['Crítico',a.critical],['Alcance',a.range],['Recarga',a.reload]].filter(([,v])=>v).map(([n,v])=>`<div><small>${n}</small>${esc(v)}</div>`).join('')}</div>`:''}${a.description?`<p>${esc(a.description)}</p>`:''}${stockControls(a)}</article>`).join('')}<button class="reset restock" type="button" id="restock">Repor munição e bombas</button>`;}
+ if(tab==='weapons'){section.innerHTML=`<h2 class="section-title">Armas e inventário</h2>${c.equipment.filter(a=>!(single(a)&&stock[a.name]===0)).map(a=>`<article class="item"><div class="item-top"><h3>${esc(a.name)}</h3><span>${esc(a.type)} · ×${single(a)?stock[a.name]:a.quantity}</span></div>${a.damage?`<div class="meta">${[['Dano',a.damage],['Crítico',a.critical],['Alcance',a.range],['Recarga',a.reload]].filter(([,v])=>v).map(([n,v])=>`<div><small>${n}</small>${esc(v)}</div>`).join('')}</div>`:''}${a.description?`<p>${esc(a.description)}</p>`:''}${stockControls(a)}</article>`).join('')}${Object.keys(stock).length?'<button class="reset restock" type="button" id="restock">Repor itens usados</button>':''}`;}
  if(tab==='rituals'){section.innerHTML=c.rituals.length?`<h2 class="section-title">Rituais</h2>${c.rituals.map((r,i)=>`<article class="item"><div class="item-top"><h3>${esc(r.name)}</h3><span>${r.cost===null?'PE variável':r.cost+' PE'}</span></div><p>${esc(r.description)}</p>${r.cost===null?`<label class="master-label" for="ritual-cost-${i}">Custo em PE</label><div class="controls variable-ritual"><input id="ritual-cost-${i}" data-variable-input type="number" min="1" max="${status.pe}" step="1" value="1" inputmode="numeric"><button class="action" data-variable-cost="ritual-cost-${i}">Conjurar · gastar PE informado</button></div>`:`<button class="action" data-cost="${r.cost}">Conjurar · gastar ${r.cost} PE</button>`}</article>`).join('')}`:'<div class="panel empty"><strong>Você não possui rituais</strong></div>';}
  drawStatus();}
- app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.tab){show(b.dataset.tab);return;}if(b.dataset.ammo){const n=b.dataset.ammo;const item=c.equipment.find(a=>a.name===n);stock[n]=Math.max(0,Math.min(stockMax(item),stock[n]+Number(b.dataset.dir)));saveStock();show('weapons');return;}if(b.dataset.bomb){const n=b.dataset.bomb;if(stock[n]>0&&confirm(`Usar 1 ${n}?`)){stock[n]--;saveStock();show('weapons');}return;}if(b.id==='restock'){if(confirm('Repor toda a munição e as bombas?')){stock=fullStock();saveStock();show('weapons');}return;}if(b.dataset.stat){const k=b.dataset.stat;const input=document.getElementById(k+'-amount');const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>999){input.reportValidity();document.getElementById('notice').textContent='Informe um número inteiro de 1 a 999.';return;}alter(k,Number(b.dataset.dir)*n);return;}if(b.dataset.variableCost){const input=document.getElementById(b.dataset.variableCost);const cost=Number(input.value);if(Number.isInteger(cost)&&cost>=1&&cost<=status.pe)alter('pe',-cost);return;}if(b.dataset.cost){const cost=Number(b.dataset.cost);if(status.pe>=cost)alter('pe',-cost);return;}if(b.id==='reset'&&confirm('Restaurar HP, SAN e PE ao máximo?')){status={...max};persist();drawStatus();document.getElementById('notice').textContent='Status restaurados.';}});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.tab){show(b.dataset.tab);return;}if(b.dataset.ammo){const n=b.dataset.ammo;const item=c.equipment.find(a=>a.name===n);stock[n]=Math.max(0,Math.min(stockMax(item),stock[n]+Number(b.dataset.dir)));saveStock();show('weapons');return;}if(b.dataset.bomb){const n=b.dataset.bomb;if(stock[n]>0&&confirm(`Usar 1 ${n}?`)){stock[n]--;saveStock();show('weapons');}return;}if(b.id==='restock'){if(confirm('Repor todos os itens usados?')){stock=fullStock();saveStock();show('weapons');}return;}if(b.dataset.stat){const k=b.dataset.stat;const input=document.getElementById(k+'-amount');const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>999){input.reportValidity();document.getElementById('notice').textContent='Informe um número inteiro de 1 a 999.';return;}alter(k,Number(b.dataset.dir)*n);return;}if(b.dataset.variableCost){const input=document.getElementById(b.dataset.variableCost);const cost=Number(input.value);if(Number.isInteger(cost)&&cost>=1&&cost<=status.pe)alter('pe',-cost);return;}if(b.dataset.cost){const cost=Number(b.dataset.cost);if(status.pe>=cost)alter('pe',-cost);return;}if(b.id==='reset'&&confirm('Restaurar HP, SAN e PE ao máximo?')){status={...max};persist();drawStatus();document.getElementById('notice').textContent='Status restaurados.';}});
  app.addEventListener('input',e=>{if(e.target.matches('[data-variable-input]'))drawStatus();});
  show('status');
 }
